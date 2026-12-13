@@ -1,0 +1,42 @@
+# Этап 1: обязательны code, title, specialty, module, repo_slug.
+# qualification, group, year, study_year, semester, teacher можно
+# оставить пустыми — check_repo.py предупредит, а не остановит.
+# stack_source: poop — стек из ПООП (по умолчанию), custom — свой стек.
+# hours.total > 0; если задана разбивка, сумма должна сходиться.
+course:
+  code: "МДК 01.04"
+  title: "Системное программирование"
+  specialty: "09.02.07"
+  qualification: "администратор баз данных"
+  module: "ПМ.01 Разработка модулей программного обеспечения для компьютерных систем"
+  group: ""
+  year: ""
+  study_year: null
+  semester: null
+  teacher: ""
+  repo_slug: "mdk0104-ib-muse"
+  # Абсолютная база опубликованного сайта. Пусто — ссылки в README будут
+  # относительными, пока GitHub Pages не включён.
+  pages_base: ""
+  # Источник стека: poop — как в примерной образовательной программе
+  # (по умолчанию), custom — стек задан преподавателем.
+  stack_source: "custom"
+  stack: ["C#", ".NET", "Entity Framework Core", "ASP.NET Core"]
+
+# Часы: total = theory + practice + selfstudy + course_design + consultation + exam.
+# 36 ч = 10 теории + 24 практики + 2 самостоятельных.
+hours:
+  total: 36
+  theory: 10
+  practice: 24
+  selfstudy: 2
+  course_design: 0
+  consultation: 0
+  exam: 0
+
+build:
+  docx: true
+  pdf: true
+  pptx: true
+  figures: true
+  book: false
