@@ -1,0 +1,14 @@
+/tests/
+.venv/
+build/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+solutions/**/bin/
+solutions/**/obj/
+node_modules/
+presentations/*/dist/
+presentations/built/*/index.html
+presentations/built/*/course.pdf
+docs/pipeline-run.json
