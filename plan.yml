@@ -84,7 +84,7 @@ sections:
     file: course/chapter-01/lecture-01.md
     presentation: course/chapter-01/presentation-01.md
     slides: ''
-    planned: true
+    planned: false
   - id: 1-l2
     kind: lecture
     number: 2
@@ -101,7 +101,7 @@ sections:
     file: course/chapter-01/lecture-02.md
     presentation: course/chapter-01/presentation-02.md
     slides: ''
-    planned: true
+    planned: false
   - id: 1-p1
     kind: practice
     number: 3
@@ -119,7 +119,7 @@ sections:
     file: course/chapter-01/practice-01.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
   - id: 1-p2
     kind: practice
     number: 4
@@ -136,7 +136,7 @@ sections:
     file: course/chapter-01/practice-02.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
   - id: 1-s1
     kind: selfstudy
     number: 5
@@ -155,7 +155,7 @@ sections:
     file: course/chapter-01/selfwork-01.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
 - number: 2
   title: Объектно-ориентированное программирование
   goal: ''
@@ -177,7 +177,7 @@ sections:
     file: course/chapter-02/lecture-03.md
     presentation: course/chapter-02/presentation-03.md
     slides: ''
-    planned: true
+    planned: false
   - id: 2-p3
     kind: practice
     number: 7
@@ -194,7 +194,7 @@ sections:
     file: course/chapter-02/practice-03.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
   - id: 2-p4
     kind: practice
     number: 8
@@ -211,7 +211,7 @@ sections:
     file: course/chapter-02/practice-04.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
   - id: 2-p5
     kind: practice
     number: 9
@@ -229,7 +229,7 @@ sections:
     file: course/chapter-02/practice-05.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
 - number: 3
   title: Многопоточность и асинхронность
   goal: ''
@@ -252,7 +252,7 @@ sections:
     file: course/chapter-03/lecture-04.md
     presentation: course/chapter-03/presentation-04.md
     slides: ''
-    planned: true
+    planned: false
   - id: 3-p6
     kind: practice
     number: 11
@@ -270,7 +270,7 @@ sections:
     file: course/chapter-03/practice-06.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
   - id: 3-p7
     kind: practice
     number: 12
@@ -287,7 +287,7 @@ sections:
     file: course/chapter-03/practice-07.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
   - id: 3-p8
     kind: practice
     number: 13
@@ -306,7 +306,7 @@ sections:
     file: course/chapter-03/practice-08.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
 - number: 4
   title: Работа с базами данных. Entity Framework Core
   goal: ''
@@ -329,7 +329,7 @@ sections:
     file: course/chapter-04/lecture-05.md
     presentation: course/chapter-04/presentation-05.md
     slides: ''
-    planned: true
+    planned: false
   - id: 4-p9
     kind: practice
     number: 15
@@ -346,7 +346,7 @@ sections:
     file: course/chapter-04/practice-09.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
   - id: 4-p10
     kind: practice
     number: 16
@@ -363,7 +363,7 @@ sections:
     file: course/chapter-04/practice-10.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
   - id: 4-p11
     kind: practice
     number: 17
@@ -380,7 +380,7 @@ sections:
     file: course/chapter-04/practice-11.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false
   - id: 4-p12
     kind: practice
     number: 18
@@ -400,4 +400,4 @@ sections:
     file: course/chapter-04/practice-12.md
     presentation: ''
     slides: ''
-    planned: true
+    planned: false

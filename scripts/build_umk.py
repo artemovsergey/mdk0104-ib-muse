@@ -116,20 +116,38 @@ def course_code() -> str:
     course = data.get("course") or data
     return str(course.get("code", ""))
 
+def short_name(name: str) -> str:
+    """«Артёмов Сергей Владимирович» → «Артёмов С.В.»."""
+    words = str(name).split()
+    if len(words) < 2:
+        return str(name)
+    return words[0] + " " + "".join(w[0] + "." for w in words[1:] if w)
+
+
 def title_page() -> str:
     data = load("course.yaml")
     course = data.get("course") or data
+    header = (load("syllabus/ktp.yml").get("header") or {})
     tpl = text("templates/titlepage.md")
     if not tpl:
         print("ERROR: нет templates/titlepage.md", file=sys.stderr)
         sys.exit(1)
+    year = str(course.get("year", ""))
+    ck = re.sub(r"^ЦМК\s*", "", str(header.get("considered_at", "")))
     values = {
         "code": course.get("code", ""),
         "title": course.get("title", ""),
         "specialty": course.get("specialty", ""),
         "group": course.get("group", ""),
         "teacher": course.get("teacher", ""),
-        "year": course.get("year", ""),
+        "teacher_short": short_name(course.get("teacher", "")),
+        "year": year,
+        "city_year": year.split("/")[0] if "/" in year else "202_",
+        "ck": ck,
+        "approved_by": header.get("approved_by", ""),
+        "methodist": header.get("methodist", ""),
+        "chairman": header.get("chairman", ""),
+        "protocol": header.get("protocol", ""),
     }
     page = tpl
     for key, value in values.items():
@@ -199,17 +217,23 @@ def assessment_block(plan: dict) -> str:
             body = text(rel)
             chunk = re.search(r"^## Варианты заданий.*?(?=^## |\Z)", body, re.S | re.M)
             if chunk:
+                inner = re.sub(r"^## .*\n", "", chunk.group(0), count=1)
                 parts.append(f"### Варианты заданий: {lesson.get('id')}\n\n")
-                parts.append(shift_headings(retarget_assets(chunk.group(0), ROOT / rel), 1) + "\n\n")
+                parts.append(shift_headings(retarget_assets(inner, ROOT / rel), 1) + "\n\n")
             crit = re.search(r"^## Критерии оценки.*?(?=^## |\Z)", body, re.S | re.M)
             if crit:
+                inner = re.sub(r"^## .*\n", "", crit.group(0), count=1)
                 parts.append(f"### Критерии оценки: {lesson.get('id')}\n\n")
-                parts.append(shift_headings(crit.group(0), 1) + "\n\n")
-    parts.append(
-        "## Промежуточная аттестация\n\n"
-        "Комплект КОС промежуточной аттестации в этот выпуск не входит: он\n"
-        "собирается после того, как написаны все занятия раздела.\n\n"
-    )
+                parts.append(shift_headings(inner, 1) + "\n\n")
+    attestation = drop_first_h1(strip_frontmatter(text("assessment/promezhutochnaya-attestaciya.md")))
+    parts.append("## Промежуточная аттестация\n\n")
+    if attestation:
+        parts.append(attestation + "\n\n")
+    else:
+        parts.append(
+            "Комплект КОС промежуточной аттестации в этот выпуск не входит: он\n"
+            "собирается после того, как написаны все занятия раздела.\n\n"
+        )
     return "".join(parts)
 
 
@@ -222,8 +246,8 @@ def appendix_block(included: list[str], skipped: list[str]) -> str:
     parts.append(f"Вошло в УМК: {len(included)}.\n\n")
     for line in included:
         parts.append(f"- {line}\n")
+    parts.append(f"\nНе вошло: {len(skipped)}.\n")
     if skipped:
-        parts.append(f"\nНе вошло: {len(skipped)}.\n\n")
         for line in skipped:
             parts.append(f"- {line}\n")
         parts.append(
@@ -258,12 +282,26 @@ def report(included: list[str], skipped: list[str], out_md: Path) -> int:
     return 0
 
 
+def fix_docx_styles(docx: Path) -> None:
+    """Правки оформления, которых не даёт шаблон reference-doc."""
+    from docx import Document
+    from docx.shared import Pt
+
+    doc = Document(str(docx))
+    for name in ("Source Code", "Verbatim Char"):
+        try:
+            style = doc.styles[name]
+        except KeyError:
+            continue
+        style.font.name = "Consolas"
+        style.font.size = Pt(9)
+    doc.save(str(docx))
+
+
 def to_docx(md: Path) -> Path | None:
     docx = md.with_suffix(".docx")
     ref = ROOT / "templates" / "rp-pm.docx"
-    title = f"{course_code()} — УМК"
-    cmd = ["pandoc", md.name, "-f", "markdown", "-t", "docx", "-o", docx.name,
-           "--toc", "--toc-depth=2", "--metadata", f"title={title}"]
+    cmd = ["pandoc", md.name, "-f", "markdown", "-t", "docx", "-o", docx.name]
     if ref.exists():
         cmd += ["--reference-doc", str(ref)]
     if not shutil.which("pandoc"):
@@ -276,6 +314,7 @@ def to_docx(md: Path) -> Path | None:
     if res.returncode != 0:
         print("ERROR: pandoc: " + res.stderr.strip(), file=sys.stderr)
         return None
+    fix_docx_styles(docx)
     return docx
 
 

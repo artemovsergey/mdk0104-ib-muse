@@ -149,7 +149,8 @@ def strip_frontmatter(md: str) -> str:
     return re.sub(r"^---\n.*?\n---\n", "", md, count=1, flags=re.S)
 
 
-def rewrite_assets(html: str) -> str:
+def rewrite_assets(html: str, root: str = "./") -> str:
+    html = html.replace("../../assets/", f"{root}assets/")
     for src, dst in ASSET_MAP.items():
         html = html.replace(src, dst)
     return html
@@ -157,6 +158,13 @@ def rewrite_assets(html: str) -> str:
 
 def copy_assets() -> int:
     copied = 0
+    repo_assets = ROOT / "assets"
+    if repo_assets.exists():
+        dst_dir = SITE / "assets"
+        if dst_dir.exists():
+            shutil.rmtree(dst_dir)
+        shutil.copytree(repo_assets, dst_dir)
+        copied += len(list(dst_dir.rglob("*")))
     for src, dst in ASSET_MAP.items():
         src_dir = (SITE / src).resolve()
         dst_dir = SITE / dst
@@ -234,8 +242,9 @@ def index_page(plan: dict, meta: dict) -> str:
                 title = lessons_title(lesson)
             else:
                 stem = Path(file).stem
-                title = f'<a href="chapter-01/{stem}.html">{lessons_title(lesson)}</a>'
-                links.append((lid, f"chapter-01/{stem}.html", lessons_title(lesson)))
+                chap = Path(file).parent.name or "chapter-01"
+                title = f'<a href="{chap}/{stem}.html">{lessons_title(lesson)}</a>'
+                links.append((lid, f"{chap}/{stem}.html", lessons_title(lesson)))
                 built = ROOT / "presentations" / "built" / lid
                 deck = str(lesson.get("presentation") or "")
                 if (built / "course.pdf").exists():
@@ -243,7 +252,7 @@ def index_page(plan: dict, meta: dict) -> str:
                                   f"Презентация (PDF) к занятию {lid}"))
                 elif deck and (ROOT / deck).exists():
                     deck_stem = Path(deck).stem
-                    links.append((lid, f"chapter-01/{deck_stem}.html",
+                    links.append((lid, f"{chap}/{deck_stem}.html",
                                   f"Презентация к занятию {lid}"))
                 if (built / "board.png").exists():
                     links.append((lid, f"presentations/{lid}/board.png",
@@ -297,7 +306,7 @@ def lessons_title(lesson: dict) -> str:
 
 def material_page(md_rel: str, title: str, meta: dict, root: str) -> str:
     body = rewrite_assets(pandoc(strip_frontmatter((ROOT / md_rel).read_text(encoding="utf-8")),
-                                 ROOT / md_rel))
+                                 ROOT / md_rel), root)
     # Внутри курса материалы ссылаются друг на друга как lecture-01.md.
     # На сайте эти же ссылки должны вести на собранные .html-страницы.
     body = MD_HREF.sub(
@@ -379,14 +388,15 @@ def main() -> int:
             ) == "planned":
                 continue
             stem = Path(file).stem
+            chap = Path(file).parent.name or "chapter-01"
             body = material_page(file, lessons_title(lesson), meta, "../")
-            write_page(f"chapter-01/{stem}.html", lessons_title(lesson), body, meta, "../")
+            write_page(f"{chap}/{stem}.html", lessons_title(lesson), body, meta, "../")
             pages += 1
             deck = str(lesson.get("presentation") or "")
             if deck and (ROOT / deck).exists():
                 deck_name = Path(deck).stem
                 body = presentation_page(deck)
-                write_page(f"chapter-01/{deck_name}.html",
+                write_page(f"{chap}/{deck_name}.html",
                            f"Презентация к занятию {lid}", body, meta, "../")
                 pages += 1
 
@@ -417,7 +427,8 @@ def main() -> int:
             ) == "planned":
                 continue
             stem = Path(file).stem
-            pdf = print_pdf(f"chapter-01/{stem}.html", f"dist/pdf/{stem}.pdf")
+            chap = Path(file).parent.name or "chapter-01"
+            pdf = print_pdf(f"{chap}/{stem}.html", f"dist/pdf/{stem}.pdf")
             if pdf:
                 print(f"PDF:  {pdf.relative_to(ROOT)}")
     return 0
