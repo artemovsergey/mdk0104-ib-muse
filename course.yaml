@@ -9,11 +9,11 @@ course:
   specialty: "09.02.07"
   qualification: "администратор баз данных"
   module: "ПМ.01 Разработка модулей программного обеспечения для компьютерных систем"
-  group: ""
-  year: ""
-  study_year: null
-  semester: null
-  teacher: ""
+  group: "ИБ-243"
+  year: "2026/2027"
+  study_year: 3
+  semester: 5
+  teacher: "Артёмов Сергей Владимирович"
   repo_slug: "mdk0104-ib-muse"
   # Абсолютная база опубликованного сайта. Пусто — ссылки в README будут
   # относительными, пока GitHub Pages не включён.
