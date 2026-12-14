@@ -40,3 +40,7 @@ python3 scripts/check_links.py
 
 - PDF сайта не собирается в этой среде: нет Chrome/Chromium. Проверена ветка
   DOCX → PDF через LibreOffice.
+
+## Повторная проверка
+
+- 2026-12-14: docs/reviews/umk/review-2.md, вердикт «да», return_to: none, оценки title 5, composition 5, docx 5, appendices 5, derived 4 (все на порогах или выше).
